@@ -1,6 +1,5 @@
 package app.simple.inure.dialogs.apks
 
-import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -29,12 +28,9 @@ class ApksMenu : ScopedBottomSheetFragment() {
 
     private val folderPicker = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
         if (uri != null) {
-            runCatching {
-                requireContext().contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            }
             val folder = StoragePathUtils.treeUriToFile(requireContext(), uri)
             if (folder != null && folder.isDirectory) {
-                ApkBrowserPreferences.addScanFolder(folder.absolutePath)
+                if (ApkBrowserPreferences.addScanFolder(folder.absolutePath)) notifyFoldersChanged()
                 updateScanFoldersDescription()
             } else {
                 showWarning(getString(R.string.scan_folder_invalid), false)
@@ -61,7 +57,10 @@ class ApksMenu : ScopedBottomSheetFragment() {
         loadSplitIconSwitch.setOnSwitchCheckedChangeListener { ApkBrowserPreferences.setLoadSplitIcon(it) }
         scanFolders.setOnClickListener { folderPicker.launch(null) }
         clearScanFolders.setOnClickListener {
-            ApkBrowserPreferences.clearScanFolders()
+            if (ApkBrowserPreferences.getCustomApkPaths().isNotEmpty()) {
+                ApkBrowserPreferences.clearScanFolders()
+                notifyFoldersChanged()
+            }
             updateScanFoldersDescription()
         }
         openSettings.setOnClickListener { openSettings() }
@@ -69,6 +68,10 @@ class ApksMenu : ScopedBottomSheetFragment() {
             parentFragmentManager.showApksSort()
             dismiss()
         }
+    }
+
+    private fun notifyFoldersChanged() {
+        parentFragmentManager.setFragmentResult(FOLDERS_CHANGED, Bundle())
     }
 
     private fun updateScanFoldersDescription() {
@@ -81,6 +84,7 @@ class ApksMenu : ScopedBottomSheetFragment() {
     }
 
     companion object {
+        const val FOLDERS_CHANGED = "apk_scan_folders_changed"
         fun newInstance(): ApksMenu = ApksMenu().apply { arguments = Bundle() }
         fun FragmentManager.showApksMenu(): ApksMenu = newInstance().also { it.show(this, ApksMenu::class.java.simpleName) }
     }

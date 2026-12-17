@@ -56,11 +56,11 @@
     <string name="usage">Usage</string>
     <string name="version">Version</string>
     <string name="version_code">Version Code</string>
+    <string name="base_apk_hash">Base APK Hash</string>
     <string name="version_name">Version Name</string>
     <string name="install_location">Install Location</string>
     <string name="minimum_sdk">Minimum SDK</string>
     <string name="target_sdk">Target SDK</string>
-    <string name="uid">UID</string>
     <string name="install_date">Install Date</string>
     <string name="update_date">Update Date</string>
     <string name="permissions">Permissions</string>
@@ -130,8 +130,8 @@
     <string name="refresh">Refresh</string>
     <string name="exported">Exported</string>
     <string name="not_exported">Not Exported</string>
-    <string name="n_enabled">%d Enabled</string>
-    <string name="n_disabled">%d Disabled</string>
+    <string name="n_enabled">%1$d Enabled</string>
+    <string name="n_disabled">%1$d Disabled</string>
     <string name="enabled">Enabled</string>
     <string name="disabled">Disabled</string>
     <string name="enable">Enable</string>
@@ -177,7 +177,6 @@
     <string name="setup">Setup</string>
     <string name="instant">Instant</string>
     <string name="runtime">Runtime</string>
-    <string name="oem">OEM</string>
     <string name="vendor_privileged">Vendor Privileged</string>
     <string name="text_classifier">Text Classifier</string>
     <string name="wellbeing">Wellbeing</string>
@@ -186,7 +185,6 @@
     <string name="incident_report_approver">Incident Report Approver</string>
     <string name="app_predictor">App Predictor</string>
     <string name="retail_demo">Retail Demo</string>
-    <string name="apex">Apex</string>
     <string name="auto">Auto</string>
     <string name="internal">Internal</string>
     <string name="prefer_external">External Preferred</string>
@@ -536,7 +534,6 @@
     <string name="mobile_data">Mobile Data</string>
     <string name="times">%1$d times</string>
     <string name="usage_data_does_not_exist_for_this_app">Usage data does not exist for this app.</string>
-    <string name="shared_prefs">Shared Preferences</string>
     <string name="crash_report">Crash Report</string>
     <string name="count_done">%1$d Done</string>
     <string name="count_failed">%1$d Failed</string>
@@ -672,6 +669,7 @@
     <string name="backup_and_restore_desc">Backup and Restore app\'s data.</string>
     <string name="import_">Import</string>
     <string name="tags">Tags</string>
+    <string name="untagged">Untagged</string>
     <string name="add_tag">Add a New Tag</string>
     <string name="tinted_shadows">Tinted Shadow</string>
     <string name="extracting">Extracting</string>

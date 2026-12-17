@@ -140,9 +140,6 @@ class Preferences : SearchBarScopedFragment() {
                             openFragmentLinear(AboutScreen.newInstance(), imageView, AboutScreen.TAG)
                         }
 
-                        R.string.purchase -> {
-                            openFragmentSlide(Trial.newInstance(), Trial.TAG)
-                        }
                     }
                 }
             })

@@ -7,28 +7,31 @@ import android.provider.DocumentsContract
 import java.io.File
 
 object StoragePathUtils {
-
     fun treeUriToFile(context: Context, uri: Uri): File? {
-        if (!DocumentsContract.isTreeUri(uri)) return null
+        if (uri.authority != "com.android.externalstorage.documents" || !DocumentsContract.isTreeUri(uri)) return null
         val documentId = runCatching { DocumentsContract.getTreeDocumentId(uri) }.getOrNull() ?: return null
-        if (documentId.startsWith("raw:")) return File(documentId.removePrefix("raw:")).canonicalFile
-
-        val parts = documentId.split(":", limit = 2)
-        val volumeId = parts.firstOrNull() ?: return null
-        val relativePath = parts.getOrNull(1).orEmpty()
+        val (volumeId, relativePath) = documentId.split(":", limit = 2).takeIf { it.size == 2 } ?: return null
+        if (relativePath.isBlank()) return null
         val root = when {
             volumeId.equals("primary", ignoreCase = true) -> Environment.getExternalStorageDirectory()
-            volumeId.equals("home", ignoreCase = true) -> File(Environment.getExternalStorageDirectory(), Environment.DIRECTORY_DOCUMENTS)
-            else -> findVolumeRoot(context, volumeId)
+            volumeId.equals("home", ignoreCase = true) -> Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS)
+            else -> volumeRoots(context).firstOrNull { it.name.equals(volumeId, ignoreCase = true) }
         } ?: return null
-
-        return runCatching { File(root, relativePath).canonicalFile }.getOrNull()
+        return scanFolderOrNull(context, File(root, relativePath))
     }
 
-    private fun findVolumeRoot(context: Context, volumeId: String): File? {
-        return context.getExternalFilesDirs(null)
-            .filterNotNull()
-            .map { File(it.absolutePath.substringBefore("/Android/")) }
-            .firstOrNull { it.name.equals(volumeId, ignoreCase = true) }
+    // Reject volume roots even if an older preference or restored backup contains one.
+    fun scanFolderOrNull(context: Context, folder: File): File? {
+        val canonical = runCatching { folder.canonicalFile }.getOrNull() ?: return null
+        if (!canonical.isDirectory || !canonical.canRead()) return null
+        return canonical.takeIf { path ->
+            volumeRoots(context).any { root -> path.path.startsWith(root.path + File.separator) }
+        }
+    }
+
+    private fun volumeRoots(context: Context): Set<File> {
+        val candidates = context.getExternalFilesDirs(null).filterNotNull()
+            .map { File(it.absolutePath.substringBefore("/Android/")) } + Environment.getExternalStorageDirectory()
+        return candidates.mapNotNull { runCatching { it.canonicalFile }.getOrNull() }.toSet()
     }
 }

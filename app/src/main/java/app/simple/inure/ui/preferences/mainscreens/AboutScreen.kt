@@ -13,7 +13,6 @@ import app.simple.inure.decorations.ripple.DynamicRippleLinearLayout
 import app.simple.inure.decorations.ripple.DynamicRippleRelativeLayout
 import app.simple.inure.decorations.typeface.TypeFaceTextView
 import app.simple.inure.extensions.fragments.ScopedFragment
-import app.simple.inure.preferences.TrialPreferences
 import app.simple.inure.themes.manager.ThemeManager
 import app.simple.inure.util.AppUtils
 
@@ -45,18 +44,6 @@ class AboutScreen : ScopedFragment() {
         super.onViewCreated(view, savedInstanceState)
         startPostponedEnterTransition()
         setAppVersionTag()
-
-        if (BuildConfig.JOSELOFARIAS_UNLOCKED) {
-            version.append("-joselofarias")
-        } else if (TrialPreferences.isFullVersion()) {
-            if (TrialPreferences.isUnlockerVerificationRequired()) {
-                version.append("-full_unlckr")
-            } else {
-                version.append("-full_grdlkey")
-            }
-        } else {
-            version.append("-trial (${TrialPreferences.getDaysLeft()} days left)")
-        }
 
         credits.setOnClickListener {
             openWebPage(getString(R.string.credits))

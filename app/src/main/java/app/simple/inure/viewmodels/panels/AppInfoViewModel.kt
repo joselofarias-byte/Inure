@@ -27,7 +27,6 @@ import app.simple.inure.helpers.ShizukuServiceHelper
 import app.simple.inure.models.BatteryOptimizationModel
 import app.simple.inure.preferences.ConfigurationPreferences
 import app.simple.inure.util.AppUtils
-import app.simple.inure.util.AppUtils.isUnlocker
 import app.simple.inure.util.ArrayUtils.toArrayList
 import app.simple.inure.util.ConditionUtils.invert
 import app.simple.inure.util.FileUtils.toFileOrNull
@@ -248,16 +247,12 @@ class AppInfoViewModel(application: Application, private var packageInfo: Packag
         viewModelScope.launch(Dispatchers.Default) {
             val list = arrayListOf<Pair<Int, Int>>()
 
-            if (packageInfo.isUnlocker().invert()) {
-                list.add(Pair(R.drawable.ic_downloading, R.string.extract))
-            }
+            list.add(Pair(R.drawable.ic_downloading, R.string.extract))
 
             list.add(Pair(R.drawable.ic_play_store, R.string.play_store))
 
             if (AppUtils.isJoseloFariasFlavor() || AppUtils.isBetaFlavor()) {
-                if (packageInfo.isUnlocker().invert()) {
-                    list.add(Pair(R.drawable.ic_fdroid, R.string.fdroid))
-                }
+                list.add(Pair(R.drawable.ic_fdroid, R.string.fdroid))
             }
 
             miscellaneousItems.postValue(list)
@@ -269,9 +264,7 @@ class AppInfoViewModel(application: Application, private var packageInfo: Packag
             add(Pair(R.drawable.ic_launch, R.string.launch))
         }
 
-        if (packageInfo.isUnlocker().invert()) {
-            add(Pair(R.drawable.ic_send, R.string.send))
-        }
+        add(Pair(R.drawable.ic_send, R.string.send))
 
         if (isNotThisApp()) {
             add(Pair(R.drawable.ic_delete, R.string.uninstall))
@@ -312,9 +305,7 @@ class AppInfoViewModel(application: Application, private var packageInfo: Packag
             add(Pair(R.drawable.ic_launch, R.string.launch))
         }
 
-        if (packageInfo.isUnlocker().invert()) {
-            add(Pair(R.drawable.ic_send, R.string.send))
-        }
+        add(Pair(R.drawable.ic_send, R.string.send))
 
         if (isNotThisApp()) {
             add(Pair(R.drawable.ic_delete, R.string.uninstall))
@@ -356,9 +347,7 @@ class AppInfoViewModel(application: Application, private var packageInfo: Packag
                 add(Pair(R.drawable.ic_launch, R.string.launch))
             }
 
-            if (packageInfo.isUnlocker().invert()) {
-                add(Pair(R.drawable.ic_send, R.string.send))
-            }
+            add(Pair(R.drawable.ic_send, R.string.send))
 
             if (isNotThisApp()) {
                 add(Pair(R.drawable.ic_delete, R.string.uninstall))
@@ -368,9 +357,7 @@ class AppInfoViewModel(application: Application, private var packageInfo: Packag
                 add(Pair(R.drawable.ic_launch, R.string.launch))
             }
 
-            if (packageInfo.isUnlocker().invert()) {
-                add(Pair(R.drawable.ic_send, R.string.send))
-            }
+            add(Pair(R.drawable.ic_send, R.string.send))
 
             if (isNotThisApp()) {
                 if (packageInfo.isUpdateInstalled()) {

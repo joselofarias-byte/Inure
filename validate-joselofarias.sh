@@ -14,7 +14,7 @@ check 'folder picker present' "grep -q OpenDocumentTree app/src/main/java/app/si
 check 'build task renamed' "grep -q assembleJoselofariasDebug build-joselofarias.sh"
 check 'proot-aware build launcher' "grep -q 'proot-distro login debian' build-joselofarias.sh"
 check 'no stale GitHub dependency configuration' "! grep -qE '^[[:space:]]*github(Implementation|Api|CompileOnly|RuntimeOnly|Kapt|Ksp|AnnotationProcessor)' app/build.gradle"
-check 'no stale community marker' "! grep -RqsE 'COMMUNITY_UNLOCKED|Inure Community|-community' app build-joselofarias.sh FORK_NOTICE.md"
+check 'no stale community marker' "! grep -RqsE --exclude='uad_lists.json' 'COMMUNITY_UNLOCKED|Inure Community|-community' app build-joselofarias.sh FORK_NOTICE.md"
 python3 - <<'PY'
 import xml.etree.ElementTree as ET
 for p in [

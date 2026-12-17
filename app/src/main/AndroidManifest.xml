@@ -102,9 +102,6 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <intent-filter>
-                <action android:name="app.simple.inureunlocker.action.UNLOCK" />
-            </intent-filter>
         </activity>
 
         <activity
@@ -812,16 +809,6 @@
                 <action android:name="app.simple.inure.action.APP_UNINSTALLED" />
 
                 <data android:scheme="package" />
-            </intent-filter>
-        </receiver>
-
-        <receiver
-            android:name=".receivers.LicenceVerificationReceiver"
-            android:enabled="true"
-            android:exported="true"
-            tools:ignore="ExportedReceiver">
-            <intent-filter>
-                <action android:name="app.simple.inureunlocker.action.LICENCE_VERIFICATION_RESPONSE" />
             </intent-filter>
         </receiver>
 

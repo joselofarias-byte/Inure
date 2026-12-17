@@ -61,7 +61,6 @@
     <string name="install_location">Ubicación de la instalación</string>
     <string name="minimum_sdk">SDK Mínimo</string>
     <string name="target_sdk">SDK de destino</string>
-    <string name="uid">UID</string>
     <string name="install_date">Fecha de instalación</string>
     <string name="update_date">Fecha de actualización</string>
     <string name="permissions">Permisos</string>
@@ -131,8 +130,8 @@
     <string name="refresh">Actualizar</string>
     <string name="exported">Exportado</string>
     <string name="not_exported">No exportado</string>
-    <string name="n_enabled">%d Activado</string>
-    <string name="n_disabled">%d Desactivado</string>
+    <string name="n_enabled">%1$d Activados</string>
+    <string name="n_disabled">%1$d Desactivados</string>
     <string name="enabled">Activado</string>
     <string name="disabled">Desactivado</string>
     <string name="enable">Activar</string>
@@ -178,7 +177,6 @@
     <string name="setup">Configuración</string>
     <string name="instant">Instantáneo</string>
     <string name="runtime">Tiempo de ejecución</string>
-    <string name="oem">OEM</string>
     <string name="vendor_privileged">Privilegiado por el fabricante</string>
     <string name="text_classifier">Clasificador de texto</string>
     <string name="wellbeing">Bienestar</string>
@@ -187,7 +185,6 @@
     <string name="incident_report_approver">Aprobador de informes de incidentes</string>
     <string name="app_predictor">Predictor de apps</string>
     <string name="retail_demo">Modo de demostración</string>
-    <string name="apex">Ápice</string>
     <string name="auto">Automático</string>
     <string name="internal">Interno</string>
     <string name="prefer_external">Externo preferido</string>
@@ -537,7 +534,6 @@
     <string name="mobile_data">Datos móviles</string>
     <string name="times">%1$d veces</string>
     <string name="usage_data_does_not_exist_for_this_app">Los datos de uso no existen para esta app.</string>
-    <string name="shared_prefs">Preferencias guardadas</string>
     <string name="crash_report">Informe de error</string>
     <string name="count_done">%1$d hecho</string>
     <string name="count_failed">%1$d fallaron</string>
@@ -673,6 +669,7 @@
     <string name="backup_and_restore_desc">Copia de seguridad y restauración de datos de la aplicación.</string>
     <string name="import_">Importar</string>
     <string name="tags">Etiquetas</string>
+    <string name="untagged">Sin etiqueta</string>
     <string name="add_tag">Añadir una nueva etiqueta</string>
     <string name="tinted_shadows">Sombra colorida</string>
     <string name="extracting">Extrayendo</string>

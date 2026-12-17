@@ -1,11 +1,10 @@
-<h4>User Interface</h4>
-
-<ul>
-    <li>Added <b>Edit Tag</b> dialog to allow editing of any exiting tags that includes renaming a tag. #491</li>
-</ul>
-
 <h4>Bug Fixes</h4>
 
 <ul>
-    <li>Fixed removing apps from <b>Tagged Apps</b> list does not update the count.</li>
+    <li>Fixed crash caused by null sourceDir.</li>
+    <li>Fixed a crash caused by uninitialized object in <b>Batch Extract</b>.</li>
+    <li>Fixed crash caused by late binder in <b>Shizuku</b> calls.</li>
+    <li>Fixed a crash in <b>Terminal</b> caused by inconsistent window state.</li>
+    <li>Fixed invalid string placeholder causing crash in <b>Batch State</b> dialog.</li>
+    <li>Fixed slow binder response in <b>Batch Uninstall</b>.</li>
 </ul>

@@ -26,12 +26,12 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.transition.ArcMotion
 import androidx.transition.Fade
+import app.simple.inure.BuildConfig
 import app.simple.inure.R
 import app.simple.inure.apk.utils.PackageUtils
 import app.simple.inure.constants.BundleConstants
 import app.simple.inure.decorations.transitions.DetailsTransitionArc
 import app.simple.inure.decorations.views.FloatingMenuRecyclerView
-import app.simple.inure.dialogs.app.FullVersion.Companion.showFullVersion
 import app.simple.inure.dialogs.app.Sure.Companion.newSureInstance
 import app.simple.inure.dialogs.miscellaneous.Error.Companion.showError
 import app.simple.inure.dialogs.miscellaneous.Loader
@@ -43,7 +43,6 @@ import app.simple.inure.preferences.BehaviourPreferences
 import app.simple.inure.preferences.SharedPreferences.getSharedPreferences
 import app.simple.inure.preferences.SharedPreferences.registerSharedPreferenceChangeListener
 import app.simple.inure.preferences.SharedPreferences.unregisterSharedPreferenceChangeListener
-import app.simple.inure.preferences.TrialPreferences
 import app.simple.inure.ui.panels.AppInfo
 import app.simple.inure.ui.panels.Search
 import app.simple.inure.ui.panels.WebPage
@@ -354,30 +353,9 @@ abstract class ScopedFragment : Fragment(), SharedPreferences.OnSharedPreference
     }
 
     @Suppress("NOTHING_TO_INLINE")
-    inline fun fullVersionCheck(goBack: Boolean = true): Boolean {
-        return if (TrialPreferences.isAppFullVersionEnabled()) {
-            true
-        } else {
-            childFragmentManager.showFullVersion().setFullVersionCallbacks {
-                if (goBack) {
-                    requireActivity().onBackPressedDispatcher.onBackPressed()
-                }
-            }
-            false
-        }
-    }
+    inline fun fullVersionCheck(goBack: Boolean = true): Boolean = BuildConfig.JOSELOFARIAS_UNLOCKED
 
-    open fun fullVersionCheck(onClose: () -> Unit): Boolean {
-        return if (TrialPreferences.isAppFullVersionEnabled()) {
-            true
-        } else {
-            childFragmentManager.showFullVersion().setFullVersionCallbacks {
-                onClose()
-            }
-
-            false
-        }
-    }
+    open fun fullVersionCheck(onClose: () -> Unit): Boolean = BuildConfig.JOSELOFARIAS_UNLOCKED
 
     @Throws(IllegalStateException::class)
     open fun hideLoader() {

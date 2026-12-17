@@ -30,6 +30,7 @@ import app.simple.inure.constants.BundleConstants
 import app.simple.inure.decorations.overscroll.CustomVerticalRecyclerView
 import app.simple.inure.dialogs.apks.ApkScanner
 import app.simple.inure.dialogs.apks.ApkScanner.Companion.showApkScanner
+import app.simple.inure.dialogs.apks.ApksMenu
 import app.simple.inure.dialogs.apks.ApksMenu.Companion.showApksMenu
 import app.simple.inure.dialogs.apks.ApksSort.Companion.showApksSort
 import app.simple.inure.dialogs.app.Sure.Companion.newSureInstance
@@ -76,24 +77,26 @@ class APKs : ScopedFragment() {
         if (fullVersionCheck()) {
             if (requireContext().checkStoragePermission()) {
                 if (apkBrowserViewModel.shouldShowLoader()) {
-                    apkScanner = childFragmentManager.showApkScanner()
+                    refreshApks()
                 }
             } else {
                 childFragmentManager.showStoragePermissionDialog()
                     .setStoragePermissionCallbacks(object : StoragePermission.Companion.StoragePermissionCallbacks {
                         override fun onStoragePermissionGranted() {
-                            if (apkBrowserViewModel.shouldShowLoader()) {
-                                apkBrowserViewModel.refresh()
-                                apkScanner = childFragmentManager.showApkScanner()
-                            }
+                            refreshApks()
                         }
                     })
             }
         }
 
+        childFragmentManager.setFragmentResultListener(ApksMenu.FOLDERS_CHANGED, viewLifecycleOwner) { _, _ ->
+            refreshApks()
+        }
+
         apkBrowserViewModel.getApkFiles().observe(viewLifecycleOwner) { apkFiles ->
             postponeEnterTransition()
-            apkScanner?.dismiss()
+            apkScanner?.dismissAllowingStateLoss()
+            apkScanner = null
 
             adapterApks = AdapterApks(
                     paths = apkFiles,
@@ -263,8 +266,7 @@ class APKs : ScopedFragment() {
             bottomRightCornerMenu?.initBottomMenuWithRecyclerView(BottomMenuConstants.getApkBrowserMenu(), recyclerView) { id, _ ->
                 when (id) {
                     R.drawable.ic_refresh -> {
-                        apkScanner = childFragmentManager.showApkScanner()
-                        apkBrowserViewModel.refresh()
+                        refreshApks()
                     }
 
                     R.drawable.ic_settings -> {
@@ -326,6 +328,7 @@ class APKs : ScopedFragment() {
                                         if (apk.file.exists()) {
                                             if (apk.file.delete()) {
                                                 val position = adapterApks.paths.indexOf(apk)
+                                                apkBrowserViewModel.remove(apk)
                                                 adapterApks.paths.remove(apk)
                                                 adapterApks.notifyItemRemoved(position.plus(1))
                                                 adapterApks.notifyItemChanged(0) // Update the header
@@ -334,6 +337,7 @@ class APKs : ScopedFragment() {
                                             }
                                         } else {
                                             val position = adapterApks.paths.indexOf(apk)
+                                            apkBrowserViewModel.remove(apk)
                                             adapterApks.paths.remove(apk)
                                             adapterApks.notifyItemRemoved(position.plus(1))
                                             adapterApks.notifyItemChanged(0) // Update the header
@@ -355,6 +359,12 @@ class APKs : ScopedFragment() {
         }
     }
 
+    private fun refreshApks() {
+        if (!requireContext().checkStoragePermission()) return
+        apkBrowserViewModel.refresh()
+        if (apkScanner == null) apkScanner = childFragmentManager.showApkScanner()
+    }
+
     private fun updateBottomMenu() {
         if (adapterApks.isSelectionMode) {
             bottomRightCornerMenu?.updateBottomMenu(BottomMenuConstants.getApkBrowserMenuSelection())
@@ -367,7 +377,7 @@ class APKs : ScopedFragment() {
         super.onSharedPreferenceChanged(sharedPreferences, key)
         when (key) {
             ApkBrowserPreferences.LOAD_SPLIT_ICON -> {
-                adapterApks.loadSplitIcon()
+                if (::adapterApks.isInitialized) adapterApks.loadSplitIcon()
             }
 
             ApkBrowserPreferences.APK_FILTER -> {
@@ -380,10 +390,6 @@ class APKs : ScopedFragment() {
                 apkBrowserViewModel.sort()
             }
 
-            ApkBrowserPreferences.SCAN_FOLDERS -> {
-                apkBrowserViewModel.refresh()
-                apkScanner = childFragmentManager.showApkScanner()
-            }
         }
     }
 
