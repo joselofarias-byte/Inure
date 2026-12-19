@@ -44,7 +44,9 @@ jobs:
           java scripts/ApkFolderScannerSmoke.java
 
       - name: Test, lint, and assemble release ARM64 APK
-        run: ./gradlew :app:testJoselofariasDebugUnitTest :app:lintJoselofariasDebug :app:assembleJoselofariasRelease -PtargetAbis=arm64-v8a --no-daemon --stacktrace
+        run: |
+          ./gradlew :app:assembleJoselofariasRelease -PtargetAbis=arm64-v8a -Dorg.gradle.jvmargs=-Xmx4096m -Dkotlin.daemon.jvmargs=-Xmx4096m --no-daemon --stacktrace
+          ./gradlew :app:testJoselofariasReleaseUnitTest :app:lintJoselofariasRelease -PtargetAbis=arm64-v8a -Dorg.gradle.jvmargs=-Xmx4096m -Dkotlin.daemon.jvmargs=-Xmx4096m --no-daemon --stacktrace
 
       - name: Upload release APK and reports
         uses: actions/upload-artifact@v4
