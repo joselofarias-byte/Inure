@@ -38,12 +38,20 @@ jobs:
           chmod +x ./gradlew
           ./gradlew --version
 
-      - name: Assemble unsigned debug APK
-        run: ./gradlew :app:assembleJoselofariasDebug --no-daemon --stacktrace
+      - name: Run fork validation and scanner smoke test
+        run: |
+          bash validate-joselofarias.sh
+          java scripts/ApkFolderScannerSmoke.java
 
-      - name: Upload debug APK
+      - name: Test, lint, and assemble release ARM64 APK
+        run: ./gradlew :app:testJoselofariasDebugUnitTest :app:lintJoselofariasDebug :app:assembleJoselofariasRelease -PtargetAbis=arm64-v8a --no-daemon --stacktrace
+
+      - name: Upload release APK and reports
         uses: actions/upload-artifact@v4
         with:
-          name: Inure-JoseloFarias-Debug
-          path: app/build/outputs/apk/joselofarias/debug/*.apk
+          name: Inure-JoseloFarias-Release-ARM64
+          path: |
+            app/build/outputs/apk/joselofarias/release/*.apk
+            app/build/reports/tests/**
+            app/build/reports/lint-results-*.html
           if-no-files-found: error

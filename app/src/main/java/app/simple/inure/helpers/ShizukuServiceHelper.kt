@@ -84,15 +84,21 @@ class ShizukuServiceHelper private constructor() {
 
     fun unbindUserService() {
         if (!isServiceBound) return
-        if (isSupported()) {
-            try {
+        try {
+            if (Shizuku.pingBinder() && isSupported()) {
                 Shizuku.unbindUserService(userServiceArgs, userServiceConnection, true)
-            } catch (e: IllegalArgumentException) {
-                // swallow IllegalArgumentException when the service is not bound
-                Log.e(TAG, "unbindUserService: ${e.message}")
+            } else {
+                Log.w(TAG, "unbindUserService: Shizuku binder not alive or unsupported")
             }
-        } else {
-            throw RuntimeException("Current Shizuku version is not supported: ${Shizuku.getVersion()}")
+        } catch (e: IllegalArgumentException) {
+            // swallow IllegalArgumentException when the service is not bound
+            Log.e(TAG, "unbindUserService: ${e.message}")
+        } catch (e: IllegalStateException) {
+            Log.e(TAG, "unbindUserService: binder unavailable: ${e.message}")
+        } catch (e: RuntimeException) {
+            Log.e(TAG, "unbindUserService: runtime failure: ${e.message}")
+        } finally {
+            _service = null
         }
     }
 

@@ -57,6 +57,7 @@
     <string name="usage">Uso</string>
     <string name="version">Versión</string>
     <string name="version_code">Código de versión</string>
+    <string name="base_apk_hash">Hash del APK base</string>
     <string name="version_name">Nombre de la versión</string>
     <string name="install_location">Ubicación de la instalación</string>
     <string name="minimum_sdk">SDK Mínimo</string>
@@ -147,8 +148,8 @@
     <string name="clear_data">Borrar datos</string>
     <string name="clear_cache">Borrar caché</string>
     <string name="use_binary_format">Usar formato binario</string>
-    <string name="desc_binary_format">Utilizar el formato binario para mostrar el tamaño de los archivos en lugar de utilizar el formato SI convencional.\n\nPor ejemplo, 1024 kB = 1 mB</string>
-    <string name="not_granted">No concedido, haga clic en Permitir</string>
+    <string name="desc_binary_format">Usa el formato binario para mostrar el tamaño de los archivos en lugar del formato SI convencional.\n\nPor ejemplo, 1024 KB = 1 MB</string>
+    <string name="not_granted">No concedido. Pulsa en Permitir</string>
     <string name="usage_access_permission">Permiso de Acceso de uso</string>
     <string name="grant_storage_access_permission">Conceder permisos de acceso al almacenamiento</string>
     <string name="desc_usage_access">Esta aplicación utiliza el permiso PACKAGE_USAGE_STATS para obtener y calcular los distintos datos de uso de aplicaciones disponibles en el dispositivo.</string>
@@ -387,7 +388,7 @@
     <string name="desc_dividers">Usa divisores entre los elementos de cualquier lista deslizable en toda la app.</string>
     <string name="shared_libs">Librerías compartidas</string>
     <string name="copy_package_name">Copiar Nombre del paquete</string>
-    <string name="batch">Conjunto</string>
+    <string name="batch">Por lotes</string>
     <string name="verifying_license">Verificando licencia</string>
     <string name="day_night">Día/Noche</string>
     <string name="slate">Pizarra</string>
@@ -442,8 +443,8 @@
     <string name="desc_share_02">Escanea el código QR para abrir la página de la aplicación en Play Store o comparte el enlace de la aplicación.</string>
     <string name="share_message">Compartir mensaje</string>
     <string name="reduce_animations">Reducir animaciones</string>
-    <string name="desc_reduce_animations">Desactiva algunas animaciones innecesarias en toda la aplicación. Puede mejorar el rendimiento de la aplicación en algunos dispositivos.\n\nPara desactivar las animaciones de transición, vaya al panel %1s.</string>
-    <string name="info_uninstalled">Esta lista solo muestra las aplicaciones que se han eliminado con la opción <bold>DELETE_KEEP_DATA</bold> con la posibilidad de ser reinstalado en el futuro.\n\nEsta lista no monitorea las aplicaciones desinstaladas regularmente.</string>
+    <string name="desc_reduce_animations">Desactiva algunas animaciones innecesarias en toda la aplicación. Puede mejorar el rendimiento en algunos dispositivos.\n\nPara desactivar las animaciones de transición, ve al panel %1$s.</string>
+    <string name="info_uninstalled">Esta lista solo muestra las aplicaciones eliminadas con la opción <bold>DELETE_KEEP_DATA</bold>, con la posibilidad de reinstalarlas en el futuro.\n\nEsta lista no supervisa las aplicaciones desinstaladas de forma habitual.</string>
     <string name="gestures">Gestos</string>
     <string name="not_selected">No seleccionado</string>
     <string name="selected_on">Se seleccionó el %1$s</string>
@@ -485,10 +486,10 @@
     <string name="no_extras_found">No se encontraron extras</string>
     <string name="damping_ratio">Relación de amortiguación</string>
     <string name="stiffness">Rigidez</string>
-    <string name="damping_ratio_desc">Rebote de la vista deslizándose.</string>
-    <string name="stiffness_desc">Rigidez de las vistas deslizándose.</string>
+    <string name="damping_ratio_desc">Rebote de las listas al desplazarse.</string>
+    <string name="stiffness_desc">Rigidez del desplazamiento.</string>
     <string name="very_low">Muy bajo</string>
-    <string name="soapstone">Piedra de jabón</string>
+    <string name="soapstone">Esteatita</string>
     <string name="oil">Aceitoso</string>
     <string name="privacy_policy">Política de privacidad</string>
     <string name="manage_space">Administrar espacio</string>
@@ -577,7 +578,7 @@
     <string name="superscript">Superíndice</string>
     <string name="highlight">Resaltar</string>
     <string name="info">Información</string>
-    <string name="menus">Menúes</string>
+    <string name="menus">Menús</string>
     <string name="contexts_in_bottom_menu">Contextos en menú inferior</string>
     <string name="bottom_menu_context_desc">Añade etiquetas debajo de los iconos del menú inferior para que su función y contexto sean claros.</string>
     <string name="clear">Limpiar</string>
@@ -740,9 +741,9 @@
     <string name="provider">Proveedor</string>
     <string name="chart_labels">Etiquetas de gráfico</string>
     <string name="suspected_tracker">Sospecha de rastreador</string>
-    <string name="etip_desc">El componente está en la lista de ETIP. Si es un rastreador o no está siendo investigado.</string>
+    <string name="etip_desc">Este componente figura en la lista de ETIP. Aún se está investigando si es un rastreador.</string>
     <string name="show_diff_styled_changes">Mostrar cambios en estilo Diff</string>
-    <string name="virustotal_api_desc">Introduzca su clave de API VirusTotal para usar la función de escaneo.</string>
+    <string name="virustotal_api_desc">Introduce tu clave de API de VirusTotal para usar el análisis.</string>
     <string name="installer_options">Opciones del instalador</string>
     <string name="grant_all_runtime_permissions">Conceder todos los permisos de ejecución</string>
     <string name="allow_downgrade">Permitir bajar el grado del código de versión</string>
@@ -778,7 +779,7 @@
     <string name="scanning_desc">Escaneando y analizando archivos, esto puede tardar un rato…</string>
     <string name="disable_animations">Desactivar animaciones</string>
     <string name="desc_disable_animations">Desactivar las animaciones de la aplicación completamente.</string>
-    <string name="add_vote_desc">Pulse el botón para añadir su voto.</string>
+    <string name="add_vote_desc">Pulsa el botón para añadir tu voto.</string>
     <string name="relevance">Relevancia</string>
     <string name="one_time_purchase">Compra única. Acceso de por vida.</string>
     <string name="allow">Permitir</string>
@@ -792,11 +793,33 @@
     <string name="ask">Preguntar</string>
     <string name="foreground">Primer plano</string>
     <string name="granted_by_default">Concedido por defecto</string>
-    <string name="user_set">Conjunto de usuario</string>
-    <string name="export_icon">Icono de exportación</string>
+    <string name="user_set">Configurado por el usuario</string>
+    <string name="export_icon">Exportar icono</string>
+    <string name="public_source_dir">Ruta del APK público</string>
+    <string name="device_protected_data_dir">Directorio de datos protegidos del dispositivo</string>
+    <string name="external_data_dir">Directorio de datos externos</string>
     <string name="scan_folders">Carpetas de búsqueda de APK</string>
     <string name="scan_folders_desc">Solo se analizan las carpetas seleccionadas. Toca para agregar otra.</string>
     <string name="scan_folders_none">No hay carpetas seleccionadas</string>
     <string name="scan_folder_invalid">No se puede acceder a la carpeta seleccionada como una ruta local.</string>
     <string name="clear_scan_folders">Vaciar carpetas de búsqueda</string>
+
+    <!-- Teclas adicionales del terminal -->
+    <string name="term_key_esc">Escape</string>
+    <string name="term_key_tab">Tab</string>
+    <string name="term_key_ctrl">Control</string>
+    <string name="term_key_alt">Alt</string>
+    <string name="term_key_shift">Shift</string>
+    <string name="term_key_left">Flecha izquierda</string>
+    <string name="term_key_up">Flecha arriba</string>
+    <string name="term_key_down">Flecha abajo</string>
+    <string name="term_key_right">Flecha derecha</string>
+    <string name="shizuku_no_response_title">Shizuku no respondió</string>
+    <string name="shizuku_no_response_message">No se pudo iniciar rish porque Shizuku no respondió. Puedes reintentar o abrir Shizuku. El shell normal sigue disponible.</string>
+    <string name="shizuku_retry">Reintentar</string>
+    <string name="shizuku_open">Abrir Shizuku</string>
+    <string name="open_with">Abrir con</string>
+    <string name="move">Mover</string>
+    <string name="rename">Renombrar</string>
+    <string name="ss_please_grant_storage_permission">Concede el permiso de almacenamiento</string>
 </resources>

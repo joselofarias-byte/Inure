@@ -70,6 +70,12 @@ android {
             }
         }
 
+        if (project.hasProperty("targetAbis")) {
+            ndk {
+                abiFilters(*project.property("targetAbis").toString().split(","))
+            }
+        }
+
         javaCompileOptions {
             ksp {
                 arg("room.schemaLocation", "$projectDir/schemas".toString())

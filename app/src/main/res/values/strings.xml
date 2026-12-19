@@ -794,6 +794,9 @@
     <string name="granted_by_default">Granted By Default</string>
     <string name="user_set">User Set</string>
     <string name="export_icon">Export Icon</string>
+    <string name="public_source_dir">Public Source Directory</string>
+    <string name="device_protected_data_dir">Device-Protected Data Directory</string>
+    <string name="external_data_dir">External Data Directory</string>
     <string name="scan_folders">APK scan folders</string>
     <string name="scan_folders_desc">Only selected folders are scanned. Tap to add another folder.</string>
     <string name="scan_folders_none">No scan folders selected</string>
@@ -817,4 +820,5 @@
     <string name="open_with">Open with</string>
     <string name="move">Move</string>
     <string name="rename">Rename</string>
+    <string name="ss_please_grant_storage_permission">Please grant storage permission</string>
 </resources>
