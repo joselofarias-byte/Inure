@@ -794,10 +794,12 @@
     <string name="foreground">Primer plano</string>
     <string name="granted_by_default">Concedido por defecto</string>
     <string name="user_set">Configurado por el usuario</string>
+    <string name="other_apps">Otras aplicaciones</string>
     <string name="export_icon">Exportar icono</string>
     <string name="public_source_dir">Ruta del APK público</string>
     <string name="device_protected_data_dir">Directorio de datos protegidos del dispositivo</string>
     <string name="external_data_dir">Directorio de datos externos</string>
+    <string name="recent_exits">Salidas recientes</string>
     <string name="scan_folders">Carpetas de búsqueda de APK</string>
     <string name="scan_folders_desc">Solo se analizan las carpetas seleccionadas. Toca para agregar otra.</string>
     <string name="scan_folders_none">No hay carpetas seleccionadas</string>
